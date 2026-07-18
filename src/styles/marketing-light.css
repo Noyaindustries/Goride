@@ -1,0 +1,291 @@
+/**
+ * Mode clair global — classe `goride-marketing-light` sur `<body>` (layout racine).
+ */
+
+body.goride-marketing-light {
+  background: var(--goride-marketing-bg);
+  color: var(--goride-marketing-text);
+}
+
+body.goride-marketing-light main {
+  color: var(--goride-marketing-text);
+}
+
+/* Header app (pages hors accueil / admin / chauffeur / hôte) */
+body.goride-marketing-light > header.sticky,
+body:has(.site-page.goride-marketing-light) > header.sticky {  background-color: color-mix(in srgb, #ffffff 94%, transparent) !important;
+  border-color: var(--goride-marketing-border) !important;
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.04);
+}
+
+body:has(.site-page.goride-marketing-light) > header .app-brand-name {
+  color: var(--goride-marketing-text);
+}
+
+body:has(.site-page.goride-marketing-light) > header .app-brand-name--split span {
+  color: var(--goride-gold);
+}
+
+/* ——— Landing (accueil) ——— */
+body.goride-marketing-light .landing,
+.landing.goride-marketing-light {
+  --bg: var(--goride-marketing-bg);
+  --bg2: var(--goride-marketing-bg-alt);
+  --bg3: #e2e8f0;
+  --card: var(--goride-marketing-surface);
+  --text: var(--goride-marketing-text);
+  --muted: var(--goride-marketing-muted);
+  --border: var(--goride-marketing-border-accent);
+  --shadow-soft: 0 16px 48px rgba(15, 23, 42, 0.08);
+  --shadow-card: 0 4px 24px rgba(15, 23, 42, 0.06);
+  --on-light: var(--goride-marketing-text);
+  --on-light-muted: var(--goride-marketing-muted);
+  --on-light-subtle: #94a3b8;
+  --on-light-label: var(--goride-gold-dark);
+  --vehicle-card-divider: rgba(15, 23, 42, 0.08);
+}
+
+body.goride-marketing-light .landing .landing-header nav.landing-nav,
+body.goride-marketing-light .landing .landing-nav,
+.landing.goride-marketing-light .landing-header nav.landing-nav,
+.landing.goride-marketing-light .landing-nav {
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 1px 0 var(--goride-marketing-border), 0 8px 24px rgba(15, 23, 42, 0.04);
+}
+
+.landing.goride-marketing-light .landing-nav-search__field input,
+.landing.goride-marketing-light .landing-nav-search__field select {
+  background: #fff;
+  border-color: var(--goride-marketing-border);
+  color: var(--goride-marketing-text);
+}
+
+.landing.goride-marketing-light .landing-nav-search__advanced {
+  background: #fff;
+  border-color: var(--goride-marketing-border);
+}
+
+.landing.goride-marketing-light .nav-dropdown-menu {
+  background: var(--goride-marketing-surface);
+  border-color: var(--goride-marketing-border);
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.1);
+}
+
+.landing.goride-marketing-light .nav-dropdown-menu a:hover {
+  background: rgba(245, 158, 11, 0.08);
+}
+
+.landing.goride-marketing-light .landing-nav-mobile {
+  background: var(--goride-marketing-surface);
+}
+
+.landing.goride-marketing-light .landing-nav-backdrop {
+  background: rgba(15, 23, 42, 0.35);
+}
+
+.landing.goride-marketing-light .app-brand-name {
+  color: var(--goride-marketing-text);
+}
+
+.landing.goride-marketing-light .app-brand-name--split span {
+  color: var(--goride-gold);
+}
+
+/* Hero sans carrousel (fond dégradé) */
+.landing.goride-marketing-light #hero.hero-layout:not(.hero-layout--carousel) .hero-title,
+.landing.goride-marketing-light #hero.hero-layout:not(.hero-layout--carousel) .hero-title em {
+  color: var(--goride-marketing-text);
+}
+
+.landing.goride-marketing-light #hero.hero-layout:not(.hero-layout--carousel) .hero-sub,
+.landing.goride-marketing-light #hero.hero-layout:not(.hero-layout--carousel) .hero-perks li {
+  color: var(--goride-marketing-muted);
+}
+
+.landing.goride-marketing-light #hero.hero-layout:not(.hero-layout--carousel) .hero-eyebrow {
+  background: var(--goride-gold-pale);
+  border-color: var(--goride-gold-border);
+  color: var(--goride-gold-dark);
+}
+
+/* Hero carousel : texte clair sur visuels */
+.landing.goride-marketing-light #hero.hero-layout--carousel .hero-title {
+  color: #fff;
+}
+
+.landing.goride-marketing-light #hero.hero-layout--carousel .hero-title .hero-title-accent {
+  color: var(--accent-bright);
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.45);
+}
+
+.landing.goride-marketing-light #hero.hero-layout--carousel .hero-sub {
+  color: rgba(248, 250, 252, 0.9);
+}
+
+.landing.goride-marketing-light #hero.hero-layout--carousel .hero-perks li {
+  color: rgba(248, 250, 252, 0.95);
+}
+
+.landing.goride-marketing-light #hero.hero-layout--carousel .hero-eyebrow {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: rgba(248, 250, 252, 0.95);
+}
+
+.landing.goride-marketing-light .hero-carousel-slide__shade,
+.landing.goride-marketing-light .hero-scrim {
+  background:
+    linear-gradient(90deg, rgba(15, 23, 42, 0.88) 0%, rgba(15, 23, 42, 0.65) 40%, rgba(15, 23, 42, 0.2) 55%, rgba(15, 23, 42, 0.08) 72%, transparent 100%),
+    linear-gradient(0deg, rgba(15, 23, 42, 0.5) 0%, transparent 45%);
+}
+
+.landing.goride-marketing-light .hero-search-card {
+  background: rgba(255, 255, 255, 0.98);
+  border-color: var(--goride-marketing-border);
+  box-shadow: 0 24px 56px rgba(15, 23, 42, 0.14);
+}
+
+.landing.goride-marketing-light .hero-search-card__title {
+  color: var(--goride-marketing-text);
+}
+
+.landing.goride-marketing-light .hero-search-tab {
+  color: var(--goride-marketing-muted);
+}
+
+.landing.goride-marketing-light .hero-search-tab.is-active {
+  color: var(--goride-marketing-text);
+}
+
+.landing.goride-marketing-light .hero-search-card .hero-search-field label {
+  color: var(--goride-marketing-muted);
+}
+
+.landing.goride-marketing-light .hero-search-card .hero-search-field input,
+.landing.goride-marketing-light .hero-search-card .hero-search-field select {
+  border-color: var(--goride-marketing-border);
+  color: var(--goride-marketing-text);
+}
+
+.landing.goride-marketing-light .hero-search-advanced {
+  color: var(--goride-marketing-muted);
+}
+
+.landing.goride-marketing-light .search-card {
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.1), 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.landing.goride-marketing-light .home-promo-card,
+.landing.goride-marketing-light .faq-item,
+.landing.goride-marketing-light .review-card {
+  background: var(--goride-marketing-surface);
+}
+
+.landing.goride-marketing-light .section-block--alt,
+.landing.goride-marketing-light .reviews-carousel-section {
+  background: var(--goride-marketing-bg-alt);
+}
+
+.landing.goride-marketing-light .final-cta-inner {
+  background:
+    radial-gradient(80% 100% at 100% 0%, rgba(var(--goride-gold-rgb), 0.14) 0%, transparent 60%),
+    linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+  border-color: var(--goride-marketing-border-accent);
+}
+
+.landing.goride-marketing-light .landing-footer,
+.landing.goride-marketing-light footer.landing-footer {
+  background:
+    radial-gradient(80% 80% at 0% 0%, rgba(var(--goride-gold-rgb), 0.06) 0%, transparent 60%),
+    linear-gradient(180deg, var(--goride-marketing-bg-alt) 0%, var(--goride-marketing-bg) 100%);
+  border-top-color: var(--goride-marketing-border);
+}
+
+.landing.goride-marketing-light .home-promo-banner {
+  border-color: var(--goride-marketing-border-accent);
+}
+
+body.goride-marketing-light .landing .home-search-below,
+.landing.goride-marketing-light .home-search-below {
+  background: var(--goride-marketing-bg);
+}
+
+/* ——— Pages statiques (à propos, services) ——— */
+body.goride-marketing-light .site-page,
+.site-page.goride-marketing-light {
+  --sp-text: var(--goride-marketing-text);
+  --sp-muted: var(--goride-marketing-muted);
+  --sp-border: var(--goride-marketing-border-accent);
+  --sp-bg: var(--goride-marketing-bg);
+  --sp-bg-alt: var(--goride-marketing-bg-alt);
+  background: var(--sp-bg);
+}
+
+.site-page.goride-marketing-light .site-page-hero {
+  background:
+    radial-gradient(ellipse 55% 50% at 90% 20%, rgba(var(--goride-gold-rgb), 0.12), transparent 70%),
+    linear-gradient(180deg, #ffffff 0%, var(--goride-marketing-bg) 100%);
+  border-bottom-color: var(--goride-marketing-border);
+}
+
+.site-page.goride-marketing-light .site-service-card,
+.site-page.goride-marketing-light .site-value-card,
+.site-page.goride-marketing-light .site-step-card,
+.site-page.goride-marketing-light .site-exclusive-card,
+.site-page.goride-marketing-light .site-about-stat,
+.site-page.goride-marketing-light .site-about-mission-card,
+.site-page.goride-marketing-light .site-timeline-item,
+.site-page.goride-marketing-light .site-service-hub-card,
+.site-page.goride-marketing-light .site-subfeature-card {
+  background: var(--goride-marketing-surface);
+  border-color: var(--goride-marketing-border);
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+}
+
+.site-page.goride-marketing-light .site-page-btn-ghost {
+  background: var(--goride-marketing-surface);
+  border-color: var(--goride-marketing-border);
+  color: var(--goride-marketing-text);
+}
+
+.site-page.goride-marketing-light .site-page-btn-ghost:hover {
+  border-color: rgba(var(--goride-gold-rgb), 0.45);
+  background: rgba(var(--goride-gold-rgb), 0.06);
+}
+
+.site-page.goride-marketing-light .site-page-cta-inner,
+body.goride-marketing-light .site-page .site-page-cta-inner {
+  background: linear-gradient(135deg, var(--goride-black) 0%, var(--goride-black-soft) 100%);
+  border-color: var(--goride-gold-border);
+  color: var(--goride-on-black);
+}
+
+/* ——— Réservation ——— */
+body.goride-marketing-light .booking-wizard,
+body.goride-marketing-light .booking-page {
+  --bk-bg: var(--goride-marketing-bg);
+  --bk-surface: var(--goride-marketing-surface);
+  --bk-surface-elevated: linear-gradient(145deg, #ffffff 0%, var(--goride-marketing-bg-alt) 100%);
+  --bk-border: var(--goride-marketing-border);
+  --bk-border-strong: var(--goride-marketing-border-accent);
+  --bk-text: var(--goride-marketing-text);
+  --bk-muted: var(--goride-marketing-muted);
+  --bk-shadow: 0 4px 24px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --bk-shadow-lg: 0 24px 64px rgba(15, 23, 42, 0.1), 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+/* ——— Authentification ——— */
+body.goride-marketing-light .auth-premium {
+  --auth-bg: var(--goride-marketing-bg);
+  --auth-surface: rgba(255, 255, 255, 0.85);
+  --auth-border: var(--goride-marketing-border);
+  --auth-text: var(--goride-marketing-text);
+  --auth-muted: var(--goride-marketing-muted);
+}
+
+body.goride-marketing-light .auth-premium-showcase {
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 0%, rgba(var(--goride-gold-rgb), 0.14), transparent 55%),
+    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(var(--goride-gold-rgb), 0.08), transparent 50%),
+    linear-gradient(165deg, #f8fafc 0%, #f1f5f9 45%, #e2e8f0 100%);
+}

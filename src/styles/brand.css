@@ -1,0 +1,103 @@
+/* Marque GoRide — variantes hors landing */
+
+.app-brand-link {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  color: inherit;
+}
+
+.app-brand-mark {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.75rem;
+  background: var(--goride-gold);
+  color: var(--goride-on-gold);
+  font-family: var(--font-syne), sans-serif;
+  font-size: 0.875rem;
+  font-weight: 800;
+}
+
+@media (min-width: 640px) {
+  .app-brand-mark {
+    width: 2.25rem;
+    height: 2.25rem;
+    font-size: 0.95rem;
+  }
+}
+
+.app-brand-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-syne), sans-serif;
+  font-size: 1rem;
+  color: var(--goride-marketing-text);
+}
+
+@media (min-width: 640px) {
+  .app-brand-name {
+    font-size: 1.125rem;
+  }
+}
+
+.app-brand-name--split span {
+  color: var(--goride-gold);
+}
+
+.app-brand-img {
+  height: 2rem;
+  width: auto;
+  max-width: 8.75rem;
+  object-fit: contain;
+}
+
+.auth-premium-brand .app-brand-mark,
+.auth-premium-mobile-brand .app-brand-mark {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.85rem;
+  font-size: 1rem;
+}
+
+.auth-premium-brand .app-brand-name,
+.auth-premium-mobile-brand .app-brand-name {
+  font-size: 1.15rem;
+  color: var(--auth-text, var(--goride-on-black));
+}
+
+.auth-premium-brand .app-brand-name--split span,
+.auth-premium-mobile-brand .app-brand-name--split span {
+  color: var(--goride-gold);
+}
+
+.ch-brand-text .app-brand-name {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.15;
+  color: var(--ch-text, var(--goride-on-black));
+}
+
+.ch-brand-text .app-brand-name--split span {
+  color: var(--goride-gold);
+}
+
+.admin-app .sidebar-logo .app-brand-name {
+  font-family: var(--admin-font-head);
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+.admin-app .sidebar-logo .app-brand-name--split span {
+  color: var(--gold);
+}

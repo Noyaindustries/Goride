@@ -1,0 +1,70 @@
+{
+  "name": "goride-app",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "prebuild": "node -e \"try{require('fs').rmSync('.next/dev',{recursive:true,force:true})}catch(e){}\"",
+    "dev": "next dev --turbopack",
+    "dev:mongo": "tsx scripts/dev-with-mongo.mts",
+    "build": "prisma generate && next build",
+    "start": "next start",
+    "lint": "eslint",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "db:push": "node --env-file=.env.local node_modules/prisma/build/index.js db push",
+    "db:backfill-referral": "node --env-file=.env.local node_modules/tsx/dist/cli.mjs scripts/backfill-referral-codes.ts",
+    "db:backfill-city": "node --env-file=.env.local node_modules/tsx/dist/cli.mjs scripts/backfill-vehicle-city.ts",
+    "db:backfill-listing-status": "node --env-file=.env.local node_modules/tsx/dist/cli.mjs scripts/backfill-vehicle-listing-status.ts",
+    "db:seed": "node --env-file=.env.local node_modules/tsx/dist/cli.mjs prisma/seed.ts",
+    "db:studio": "node --env-file=.env.local node_modules/prisma/build/index.js studio",
+    "vapid:generate": "web-push generate-vapid-keys",
+    "postinstall": "prisma generate"
+  },
+  "prisma": {
+    "seed": "node --env-file=.env.local node_modules/tsx/dist/cli.mjs prisma/seed.ts"
+  },
+  "dependencies": {
+    "@fontsource/dm-sans": "^5.2.8",
+    "@fontsource/syne": "^5.2.7",
+    "@fortawesome/fontawesome-free": "^6.5.1",
+    "@prisma/client": "^6.19.0",
+    "@simplewebauthn/browser": "^13.3.0",
+    "@simplewebauthn/server": "^13.3.0",
+    "@vercel/blob": "^2.4.0",
+    "bcryptjs": "^3.0.2",
+    "chart.js": "^4.5.1",
+    "isomorphic-dompurify": "^3.14.0",
+    "jose": "^6.0.11",
+    "leaflet": "^1.9.4",
+    "next": "16.2.6",
+    "otpauth": "^9.5.1",
+    "pdfkit": "^0.18.0",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "react-leaflet": "^5.0.0",
+    "sharp": "^0.34.5",
+    "stripe": "^22.1.1",
+    "web-push": "^3.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "@tailwindcss/postcss": "^4",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/leaflet": "^1.9.21",
+    "@types/node": "^20",
+    "@types/pdfkit": "^0.17.6",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/web-push": "^3.6.4",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.6",
+    "mongodb-memory-server": "^11.1.0",
+    "prisma": "^6.19.0",
+    "tailwindcss": "^4",
+    "tsx": "^4.21.0",
+    "typescript": "^5"
+  },
+  "overrides": {
+    "postcss": "8.5.15"
+  }
+}

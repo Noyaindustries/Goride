@@ -1,0 +1,98 @@
+/* Espace hôte — réutilise les composants .ch-* avec palette émeraude */
+.host-app {
+  --ch-bg: var(--goride-marketing-bg);
+  --ch-bg-elevated: var(--goride-marketing-bg-alt);
+  --ch-gold: var(--goride-gold);
+  --ch-gold-bright: var(--goride-gold-light);
+  --ch-gold-dim: rgba(245, 158, 11, 0.35);
+  --ch-gold-glow: var(--goride-gold-pale);
+  --ch-border: var(--goride-marketing-border-accent);
+}
+
+.host-app::before {
+  background:
+    radial-gradient(ellipse 80% 50% at 10% -10%, rgba(var(--goride-gold-rgb), 0.12), transparent 50%),
+    radial-gradient(ellipse 60% 40% at 90% 100%, rgba(var(--goride-gold-rgb), 0.06), transparent 45%),
+    linear-gradient(180deg, #ffffff 0%, var(--goride-marketing-bg) 100%);
+}
+
+.host-logo-gem {
+  background: linear-gradient(135deg, #2dd4bf 0%, #0d9488 100%);
+  box-shadow: 0 8px 24px var(--ch-gold-glow);
+}
+
+.host-listing-badge {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.host-listing-badge.brouillon { background: rgba(255,255,255,0.08); color: var(--ch-muted); }
+.host-listing-badge.en_attente { background: rgba(240,180,41,0.15); color: var(--ch-warning); }
+.host-listing-badge.publie { background: rgba(45,212,191,0.15); color: var(--ch-gold-bright); }
+.host-listing-badge.refuse { background: rgba(240,113,120,0.15); color: var(--ch-danger); }
+.host-listing-badge.retire { background: rgba(255,255,255,0.06); color: var(--ch-muted2); }
+
+.host-form-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .host-form-grid.cols-2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.host-vehicle-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (max-width: 767px) {
+  .host-vehicle-grid {
+    width: 100vw;
+    max-width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+    box-sizing: border-box;
+    gap: 0.65rem;
+  }
+
+  .host-vehicle-card {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+.host-vehicle-card {
+  display: grid;
+  grid-template-columns: 100px 1fr auto;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: var(--ch-radius-sm);
+  border: 1px solid var(--ch-border-subtle);
+  background: rgba(255,255,255,0.02);
+  align-items: center;
+}
+
+.host-vehicle-card img {
+  width: 100px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+@media (max-width: 640px) {
+  .host-vehicle-card {
+    grid-template-columns: 1fr;
+  }
+  .host-vehicle-card img {
+    width: 100%;
+    height: 140px;
+  }
+}

@@ -1,0 +1,26 @@
+/**
+ * GoRide — identité ardoise & ambre (global)
+ */
+:root {
+  --goride-black: #0f172a;
+  --goride-black-soft: #1e293b;
+  --goride-black-muted: #334155;
+  --goride-gold: #f59e0b;
+  --goride-gold-light: #fbbf24;
+  --goride-gold-dark: #d97706;
+  --goride-gold-pale: rgba(245, 158, 11, 0.12);
+  --goride-gold-border: rgba(245, 158, 11, 0.35);
+  --goride-gold-rgb: 245, 158, 11;
+  --goride-on-gold: #0f172a;
+  --goride-on-black: #f8fafc;
+  --goride-muted: #94a3b8;
+
+  /* Mode clair marketing */
+  --goride-marketing-bg: #f8fafc;
+  --goride-marketing-bg-alt: #f1f5f9;
+  --goride-marketing-surface: #ffffff;
+  --goride-marketing-text: #0f172a;
+  --goride-marketing-muted: #64748b;
+  --goride-marketing-border: rgba(15, 23, 42, 0.1);
+  --goride-marketing-border-accent: rgba(245, 158, 11, 0.28);
+}

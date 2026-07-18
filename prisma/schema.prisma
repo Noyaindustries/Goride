@@ -1,0 +1,1438 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+enum ProfileType {
+  personnel
+  professionnel
+}
+
+enum IdentityStatus {
+  non_verifie
+  en_cours
+  verifie
+  rejete
+}
+
+enum UserRole {
+  user
+  admin
+  chauffeur
+}
+
+enum AccountStatus {
+  active
+  blocked
+  deleted
+}
+
+enum ChauffeurOnlineStatus {
+  offline
+  available
+  busy
+  break
+}
+
+enum ChauffeurMissionStatus {
+  assigned
+  en_route
+  en_service
+  terminee
+  annulee
+}
+
+enum AuthProvider {
+  email
+  phone
+  google
+  apple
+  facebook
+  microsoft
+}
+
+enum SsoProvider {
+  saml
+  oidc
+}
+
+enum AuditAction {
+  login_success
+  login_failed
+  logout
+  register
+  session_revoked
+  booking_created
+  payment_completed
+  identity_submitted
+  consent_updated
+  data_export
+  data_deletion_requested
+  fraud_detected
+  geofence_breach
+  admin_action
+}
+
+enum SecurityAlertType {
+  geofence
+  fraud
+  auth_anomaly
+  compliance
+}
+
+enum SecurityAlertSeverity {
+  low
+  medium
+  high
+  critical
+}
+
+enum FraudRiskLevel {
+  low
+  medium
+  high
+  blocked
+}
+
+enum DataRequestType {
+  export
+  delete
+}
+
+enum DataRequestStatus {
+  pending
+  processing
+  completed
+  rejected
+}
+
+enum VehicleStatus {
+  disponible
+  reserve
+  en_location
+  maintenance
+  hors_service
+}
+
+enum VehicleListingStatus {
+  brouillon
+  en_attente
+  publie
+  refuse
+  retire
+}
+
+enum VehicleHistoryType {
+  status_change
+  booking_created
+  booking_started
+  booking_completed
+  booking_cancelled
+  maintenance
+  inspection
+  mileage
+  fuel
+  damage
+  note
+}
+
+enum ParkingZoneType {
+  stationnement
+  free_floating
+  agence
+}
+
+enum CleanlinessLevel {
+  excellent
+  bon
+  moyen
+  a_revoir
+}
+
+enum VehicleDamageSeverity {
+  leger
+  modere
+  majeur
+}
+
+enum VehicleDamageStatus {
+  signale
+  en_reparation
+  resolu
+}
+
+enum MaintenanceReminderType {
+  revision
+  constructeur
+  pneus
+  freins
+  batterie
+  autre
+}
+
+enum MaintenanceWorkOrderStatus {
+  planned
+  in_progress
+  completed
+  cancelled
+}
+
+enum AvailabilityAlertStatus {
+  active
+  notified
+  cancelled
+}
+
+enum ContactLeadStatus {
+  new
+  in_progress
+  closed
+}
+
+enum ContactLeadType {
+  enterprise
+  general
+}
+
+enum MarketplaceAnalyticsEventType {
+  page_view
+  vehicle_view
+  add_to_cart
+  checkout_start
+  search
+}
+
+enum SupportThreadStatus {
+  open
+  human_requested
+  resolved
+}
+
+enum Transmission {
+  manuelle
+  automatique
+}
+
+enum FuelType {
+  essence
+  diesel
+  hybride
+  electrique
+}
+
+enum BookingStatus {
+  en_attente
+  confirmee
+  en_cours
+  terminee
+  annulee
+}
+
+enum BookingKind {
+  standard
+  advance
+  last_minute
+  recurring
+  group
+}
+
+enum CheckinStep {
+  welcome
+  inspection
+  contract
+  tutorial
+  virtual_key
+  completed
+}
+
+enum CheckoutStep {
+  welcome
+  inspection
+  damage_review
+  fees
+  invoice
+  completed
+}
+
+enum RecurrenceFrequency {
+  weekly
+  biweekly
+  monthly
+}
+
+enum BookingSeriesStatus {
+  active
+  completed
+  cancelled
+}
+
+enum CalendarBlockSource {
+  booking
+  maintenance
+  fleet_hold
+}
+
+enum PaymentStatus {
+  en_attente
+  paye
+  rembourse
+  echoue
+}
+
+enum PaymentMethod {
+  carte
+  wallet
+  paypal
+  crypto
+  virement
+  installment
+}
+
+enum PromoDiscountType {
+  percent
+  fixed
+}
+
+enum PromoCampaignKind {
+  standard
+  flash
+  corporate
+  referral
+}
+
+enum LoyaltyLedgerReason {
+  booking_earn
+  booking_redeem
+  referral_bonus
+  referral_welcome
+  cashback
+  admin_adjust
+  promo_bonus
+}
+
+enum DocumentType {
+  permis
+  carte_identite
+  passeport
+}
+
+model User {
+  id                String           @id @default(auto()) @map("_id") @db.ObjectId
+  email             String           @unique
+  passwordHash      String?
+  name              String
+  phone             String?
+  phoneVerified     Boolean          @default(false)
+  emailVerified     Boolean          @default(true)
+  profileType       ProfileType      @default(personnel)
+  activeProfileId   String?          @db.ObjectId
+  identityStatus    IdentityStatus   @default(non_verifie)
+  licenseVerified   Boolean          @default(false)
+  creditScore       Int?
+  creditScoreBand   CreditScoreBand?
+  addressLine       String?
+  addressCity       String?
+  addressPostalCode String?
+  addressCountry    String?
+  addressVerified   Boolean          @default(false)
+  role              UserRole         @default(user)
+  accountStatus     AccountStatus    @default(active)
+  twoFactorEnabled  Boolean          @default(false)
+  twoFactorSecret   String?
+  backupCodes       String[]         @default([])
+  referralCode      String?          @unique
+  referredByUserId  String?          @db.ObjectId
+  loyaltyPoints     Int              @default(0)
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+
+  referredBy            User?                  @relation("UserReferrals", fields: [referredByUserId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  referralsMade         User[]                 @relation("UserReferrals")
+  bookings              Booking[]
+  payments              Payment[]
+  identityVerifications IdentityVerification[]
+  profiles              UserProfile[]
+  authAccounts          AuthAccount[]
+  sessions              UserSession[]
+  webAuthnCredentials   WebAuthnCredential[]
+  organizationMembers   OrganizationMember[]
+  auditLogs             AuditLog[]
+  securityAlerts        SecurityAlert[]
+  consent               UserConsent?
+  dataSubjectRequests   DataSubjectRequest[]
+  fraudAssessments      FraudAssessment[]
+  pushSubscriptions     PushSubscription[]
+  searchHistories       SearchHistory[]
+  availabilityAlerts    AvailabilityAlert[]
+  supportThreads        SupportThread[]
+  bookingSeries         BookingSeries[]
+  promoRedemptions      PromoRedemption[]
+  loyaltyLedger         LoyaltyLedger[]
+  referralsAsReferrer   Referral[]             @relation("Referrer")
+  referralsAsReferred   Referral[]             @relation("Referred")
+  chauffeurProfile      ChauffeurProfile?
+  chauffeurMissions     ChauffeurMission[]     @relation("ChauffeurMissions")
+  ownedVehicles         Vehicle[]              @relation("VehicleOwner")
+}
+
+model PushSubscription {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String   @db.ObjectId
+  endpoint  String   @unique
+  p256dh    String
+  auth      String
+  userAgent String?
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model UserProfile {
+  id          String      @id @default(auto()) @map("_id") @db.ObjectId
+  userId      String      @db.ObjectId
+  type        ProfileType
+  label       String
+  companyName String?
+  isDefault   Boolean     @default(false)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model AuthAccount {
+  id                String       @id @default(auto()) @map("_id") @db.ObjectId
+  userId            String       @db.ObjectId
+  provider          AuthProvider
+  providerAccountId String
+  accessToken       String?
+  refreshToken      String?
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+}
+
+model UserSession {
+  id           String    @id @default(auto()) @map("_id") @db.ObjectId
+  userId       String    @db.ObjectId
+  tokenHash    String    @unique
+  deviceLabel  String?
+  userAgent    String?
+  ipAddress    String?
+  lastActiveAt DateTime  @default(now())
+  expiresAt    DateTime
+  revokedAt    DateTime?
+  createdAt    DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model WebAuthnCredential {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId       String   @db.ObjectId
+  credentialId String   @unique
+  publicKey    Bytes
+  counter      Int      @default(0)
+  deviceName   String?
+  transports   String[] @default([])
+  createdAt    DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model PhoneOtp {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  phone     String
+  codeHash  String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([phone])
+}
+
+model PasswordResetToken {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  email     String
+  tokenHash String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([email])
+}
+
+model Organization {
+  id                       String       @id @default(auto()) @map("_id") @db.ObjectId
+  name                     String
+  slug                     String       @unique
+  domain                   String?      @unique
+  ssoEnabled               Boolean      @default(false)
+  ssoProvider              SsoProvider?
+  ssoMetadataUrl           String?
+  corporateDiscountPercent Float        @default(0)
+  cashbackPercent          Float        @default(0)
+  createdAt                DateTime     @default(now())
+  updatedAt                DateTime     @updatedAt
+
+  members        OrganizationMember[]
+  promoCampaigns PromoCampaign[]
+}
+
+model OrganizationMember {
+  id             String   @id @default(auto()) @map("_id") @db.ObjectId
+  organizationId String   @db.ObjectId
+  userId         String   @db.ObjectId
+  role           String   @default("member")
+  createdAt      DateTime @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, userId])
+  @@index([userId])
+}
+
+model FleetCategory {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  slug      String   @unique
+  label     String
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+/// Grille tarifaire admin (Abidjan ou hors Abidjan) — tarif horaire stocké dans pricePerDay.
+model RentalZoneTariff {
+  id                String   @id @default(auto()) @map("_id") @db.ObjectId
+  zone              String
+  label             String
+  pricePerDay       Float
+  defaultRentalType String   @default("horaire")
+  category          String?
+  sortOrder         Int      @default(0)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  vehiclesAbidjan     Vehicle[] @relation("VehicleAbidjanTariff")
+  vehiclesHorsAbidjan Vehicle[] @relation("VehicleHorsAbidjanTariff")
+
+  @@index([zone, sortOrder])
+}
+
+model Vehicle {
+  id                     String               @id @default(auto()) @map("_id") @db.ObjectId
+  city                   String
+  address                String               @default("")
+  pickupPhone            String?
+  ownerId                String?              @db.ObjectId
+  listingStatus          VehicleListingStatus @default(publie)
+  listingNote            String?
+  submittedAt            DateTime?
+  publishedAt            DateTime?
+  brand                  String
+  model                  String
+  year                   Int
+  category               String
+  transmission           Transmission
+  fuelType               FuelType
+  seats                  Int
+  doors                  Int
+  pricePerDay            Float
+  /// Créneau proposé : tarif saisi à l'heure (`horaire`) ou au jour (`journaliere`, stocké en tarif horaire).
+  defaultRentalType      String               @default("horaire")
+  operatesAbidjan        Boolean              @default(true)
+  operatesHorsAbidjan    Boolean              @default(false)
+  abidjanTariffId        String?              @db.ObjectId
+  horsAbidjanTariffId    String?              @db.ObjectId
+  /// Tarif horaire personnalisé Abidjan (prioritaire sur la grille liée).
+  pricePerDayAbidjan     Float?
+  /// Tarif horaire personnalisé hors Abidjan.
+  pricePerDayHorsAbidjan Float?
+  currency               String               @default("XOF")
+  status                 VehicleStatus        @default(disponible)
+  mileage                Int
+  fuelLevel              Int
+  fuelUpdatedAt          DateTime?
+  cleanliness            CleanlinessLevel     @default(bon)
+  cleanlinessNote        String?
+  cleanlinessUpdatedAt   DateTime?
+  lastServiceKm          Int?
+  lastServiceAt          DateTime?
+  nextServiceKm          Int?
+  imageUrl               String?
+  imageUrls              String[]             @default([])
+  description            String?
+  color                  String?
+  specs                  Json?
+  panorama360Urls        String[]             @default([])
+  interiorTourUrl        String?
+  interiorHotspots       Json?
+  features               String[]
+  isFeatured             Boolean              @default(false)
+  licensePlate           String               @unique
+  latitude               Float?
+  longitude              Float?
+  heading                Float?
+  locationUpdatedAt      DateTime?
+  createdAt              DateTime             @default(now())
+  updatedAt              DateTime             @updatedAt
+
+  owner                User?                  @relation("VehicleOwner", fields: [ownerId], references: [id], onDelete: SetNull)
+  abidjanTariff        RentalZoneTariff?      @relation("VehicleAbidjanTariff", fields: [abidjanTariffId], references: [id], onDelete: SetNull)
+  horsAbidjanTariff    RentalZoneTariff?      @relation("VehicleHorsAbidjanTariff", fields: [horsAbidjanTariffId], references: [id], onDelete: SetNull)
+  bookings             Booking[]
+  bookingSeries        BookingSeries[]
+  calendarBlocks       CalendarBlock[]
+  history              VehicleHistory[]
+  damages              VehicleDamage[]
+  maintenanceReminders MaintenanceReminder[]
+  workOrders           MaintenanceWorkOrder[]
+
+  @@index([ownerId])
+  @@index([listingStatus])
+  @@index([listingStatus, status, pricePerDay])
+  @@index([listingStatus, status, category, pricePerDay])
+  @@index([listingStatus, status, city, pricePerDay])
+  @@index([city])
+  @@index([isFeatured])
+}
+
+model MarketplaceVisitSession {
+  id             String   @id @default(auto()) @map("_id") @db.ObjectId
+  visitorId      String
+  userId         String?  @db.ObjectId
+  startedAt      DateTime @default(now())
+  lastSeenAt     DateTime @default(now())
+  landingPath    String
+  lastPath       String
+  referrer       String?
+  source         String?
+  medium         String?
+  campaign       String?
+  deviceType     String
+  browser        String?
+  os             String?
+  ipHash         String?
+  userAgentHash  String?
+  pageViews      Int      @default(0)
+  vehicleViews   Int      @default(0)
+  addToCartCount Int      @default(0)
+  checkoutStarts Int      @default(0)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  events MarketplaceAnalyticsEvent[]
+
+  @@index([visitorId])
+  @@index([userId])
+  @@index([lastSeenAt])
+  @@index([source])
+  @@index([campaign])
+}
+
+model MarketplaceAnalyticsEvent {
+  id          String                        @id @default(auto()) @map("_id") @db.ObjectId
+  sessionId   String                        @db.ObjectId
+  session     MarketplaceVisitSession       @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  visitorId   String
+  userId      String?                       @db.ObjectId
+  type        MarketplaceAnalyticsEventType
+  path        String
+  title       String?
+  referrer    String?
+  vehicleId   String?
+  vehicleName String?
+  searchQuery String?
+  metadata    Json?
+  occurredAt  DateTime                      @default(now())
+
+  @@index([sessionId])
+  @@index([visitorId])
+  @@index([userId])
+  @@index([type, occurredAt])
+  @@index([vehicleId])
+  @@index([path])
+}
+
+model MaintenanceSupplier {
+  id            String   @id @default(auto()) @map("_id") @db.ObjectId
+  name          String
+  specialty     String
+  city          String
+  contractType  String   @default("ponctuel")
+  avgDelayHours Int      @default(24)
+  rating        Float    @default(4.5)
+  phone         String?
+  email         String?
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  workOrders MaintenanceWorkOrder[]
+}
+
+model PartsInventoryItem {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  label       String
+  sku         String?
+  quantity    Int      @default(0)
+  minQuantity Int      @default(10)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model MaintenanceWorkOrder {
+  id            String                     @id @default(auto()) @map("_id") @db.ObjectId
+  vehicleId     String                     @db.ObjectId
+  supplierId    String?                    @db.ObjectId
+  title         String
+  type          MaintenanceReminderType    @default(autre)
+  scheduledAt   DateTime
+  status        MaintenanceWorkOrderStatus @default(planned)
+  estimatedCost Float?
+  notes         String?
+  completedAt   DateTime?
+  createdAt     DateTime                   @default(now())
+  updatedAt     DateTime                   @updatedAt
+
+  vehicle  Vehicle              @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  supplier MaintenanceSupplier? @relation(fields: [supplierId], references: [id], onDelete: SetNull)
+
+  @@index([vehicleId])
+  @@index([supplierId])
+  @@index([scheduledAt])
+  @@index([status])
+}
+
+model VehicleDamage {
+  id          String                @id @default(auto()) @map("_id") @db.ObjectId
+  vehicleId   String                @db.ObjectId
+  title       String
+  description String?
+  location    String?
+  severity    VehicleDamageSeverity @default(leger)
+  status      VehicleDamageStatus   @default(signale)
+  photoUrls   String[]              @default([])
+  reportedAt  DateTime              @default(now())
+  resolvedAt  DateTime?
+
+  vehicle Vehicle @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+
+  @@index([vehicleId])
+  @@index([status])
+}
+
+model MaintenanceReminder {
+  id               String                  @id @default(auto()) @map("_id") @db.ObjectId
+  vehicleId        String                  @db.ObjectId
+  type             MaintenanceReminderType
+  title            String
+  description      String?
+  manufacturerCode String?
+  dueAtKm          Int?
+  dueAtDate        DateTime?
+  completedAt      DateTime?
+  createdAt        DateTime                @default(now())
+
+  vehicle Vehicle @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+
+  @@index([vehicleId])
+  @@index([dueAtDate])
+}
+
+model VehicleHistory {
+  id          String             @id @default(auto()) @map("_id") @db.ObjectId
+  vehicleId   String             @db.ObjectId
+  type        VehicleHistoryType
+  title       String
+  description String?
+  metadata    Json?
+  mileage     Int?
+  bookingId   String?            @db.ObjectId
+  createdAt   DateTime           @default(now())
+
+  vehicle Vehicle @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+
+  @@index([vehicleId, createdAt])
+}
+
+model CalendarBlock {
+  id        String              @id @default(auto()) @map("_id") @db.ObjectId
+  vehicleId String              @db.ObjectId
+  startAt   DateTime
+  endAt     DateTime
+  source    CalendarBlockSource
+  sourceRef String?
+  label     String?
+  createdAt DateTime            @default(now())
+  updatedAt DateTime            @updatedAt
+
+  vehicle Vehicle @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+
+  @@index([vehicleId, startAt, endAt])
+  @@index([sourceRef])
+}
+
+model PromoCampaign {
+  id               String            @id @default(auto()) @map("_id") @db.ObjectId
+  code             String            @unique
+  kind             PromoCampaignKind @default(standard)
+  title            String
+  description      String?
+  discountType     PromoDiscountType
+  discountValue    Float
+  minBookingAmount Float?
+  maxDiscount      Float?
+  validFrom        DateTime?
+  validUntil       DateTime?
+  flashEndsAt      DateTime?
+  maxRedemptions   Int?
+  redemptionCount  Int               @default(0)
+  isActive         Boolean           @default(true)
+  organizationId   String?           @db.ObjectId
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+
+  organization Organization?     @relation(fields: [organizationId], references: [id], onDelete: SetNull)
+  redemptions  PromoRedemption[]
+
+  @@index([kind, isActive])
+  @@index([flashEndsAt])
+}
+
+model PromoRedemption {
+  id             String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId         String   @db.ObjectId
+  campaignId     String   @db.ObjectId
+  bookingId      String?  @db.ObjectId
+  discountAmount Float
+  createdAt      DateTime @default(now())
+
+  user     User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  campaign PromoCampaign @relation(fields: [campaignId], references: [id])
+
+  @@index([userId])
+  @@index([bookingId])
+}
+
+model LoyaltyLedger {
+  id           String              @id @default(auto()) @map("_id") @db.ObjectId
+  userId       String              @db.ObjectId
+  delta        Int
+  balanceAfter Int
+  reason       LoyaltyLedgerReason
+  bookingId    String?             @db.ObjectId
+  note         String?
+  createdAt    DateTime            @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+model Referral {
+  id                  String    @id @default(auto()) @map("_id") @db.ObjectId
+  referrerId          String    @db.ObjectId
+  referredUserId      String    @unique @db.ObjectId
+  referrerBonusPoints Int       @default(0)
+  referredBonusPoints Int       @default(0)
+  completedAt         DateTime?
+  createdAt           DateTime  @default(now())
+
+  referrer User @relation("Referrer", fields: [referrerId], references: [id], onDelete: Cascade)
+  referred User @relation("Referred", fields: [referredUserId], references: [id], onDelete: Cascade)
+
+  @@index([referrerId])
+}
+
+model BookingSeries {
+  id              String              @id @default(auto()) @map("_id") @db.ObjectId
+  userId          String              @db.ObjectId
+  vehicleId       String              @db.ObjectId
+  frequency       RecurrenceFrequency
+  occurrenceCount Int
+  groupSize       Int?
+  status          BookingSeriesStatus @default(active)
+  createdAt       DateTime            @default(now())
+  updatedAt       DateTime            @updatedAt
+
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  vehicle  Vehicle   @relation(fields: [vehicleId], references: [id])
+  bookings Booking[]
+
+  @@index([userId])
+  @@index([vehicleId])
+}
+
+model Booking {
+  id                         String        @id @default(auto()) @map("_id") @db.ObjectId
+  userId                     String        @db.ObjectId
+  /// Regroupe plusieurs réservations créées en une seule commande client.
+  bookingGroupId             String?       @db.ObjectId
+  vehicleId                  String        @db.ObjectId
+  pickupCity                 String?
+  seriesId                   String?       @db.ObjectId
+  startDate                  DateTime
+  endDate                    DateTime
+  status                     BookingStatus @default(en_attente)
+  bookingKind                BookingKind   @default(standard)
+  confirmationType           String?
+  adminValidatedAt           DateTime?
+  totalPrice                 Float
+  currency                   String        @default("XOF")
+  rentalType                 String?
+  groupSize                  Int?
+  freeModificationsUsed      Int           @default(0)
+  flexibleEligible           Boolean       @default(true)
+  pickupNotes                String?
+  returnNotes                String?
+  inspectionPhotos           String[]
+  pricingSnapshot            Json?
+  promoCode                  String?
+  discountAmount             Float         @default(0)
+  loyaltyPointsUsed          Int           @default(0)
+  loyaltyPointsEarned        Int           @default(0)
+  cashbackAmount             Float         @default(0)
+  promotionSnapshot          Json?
+  selectedVehicleOptions     Json?
+  selectedInsurance          Json?
+  selectedAdditionalServices Json?
+  selectedRoadsideAssistance Json?
+  remoteLocked               Boolean       @default(true)
+  fuelAtPickup               Int?
+  fuelAtReturn               Int?
+  checkoutExtraFees          Float         @default(0)
+  checkoutFeesSnapshot       Json?
+  invoiceNumber              String?
+  navDestinationLabel        String?
+  navDestinationLat          Float?
+  navDestinationLng          Float?
+  rentalLastLatitude         Float?
+  rentalLastLongitude        Float?
+  rentalLastGpsAt            DateTime?
+  createdAt                  DateTime      @default(now())
+  updatedAt                  DateTime      @updatedAt
+
+  user                   User                    @relation(fields: [userId], references: [id])
+  vehicle                Vehicle                 @relation(fields: [vehicleId], references: [id])
+  series                 BookingSeries?          @relation(fields: [seriesId], references: [id], onDelete: SetNull)
+  payments               Payment[]
+  checkin                RentalCheckin?
+  checkout               RentalCheckout?
+  roadsideAssistRequests RoadsideAssistRequest[]
+  chauffeurMission       ChauffeurMission?
+
+  @@index([seriesId])
+  @@index([bookingGroupId])
+  @@index([invoiceNumber])
+  @@index([status, vehicleId])
+  @@index([bookingKind])
+}
+
+enum RoadsideAssistIncidentType {
+  sos_24_7
+  breakdown_towing
+  replacement_vehicle
+  emergency_medical
+}
+
+enum RoadsideAssistRequestStatus {
+  pending
+  dispatched
+  resolved
+  cancelled
+}
+
+model RoadsideAssistRequest {
+  id           String                      @id @default(auto()) @map("_id") @db.ObjectId
+  bookingId    String                      @db.ObjectId
+  userId       String                      @db.ObjectId
+  incidentType RoadsideAssistIncidentType
+  status       RoadsideAssistRequestStatus @default(pending)
+  latitude     Float
+  longitude    Float
+  notes        String?
+  caseRef      String?
+  createdAt    DateTime                    @default(now())
+  updatedAt    DateTime                    @updatedAt
+
+  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  @@index([bookingId])
+  @@index([userId])
+  @@index([status])
+}
+
+model RentalCheckin {
+  id                    String      @id @default(auto()) @map("_id") @db.ObjectId
+  bookingId             String      @unique @db.ObjectId
+  currentStep           CheckinStep @default(welcome)
+  accessToken           String      @unique
+  bluetoothPin          String
+  keyExpiresAt          DateTime
+  keyUnlockedAt         DateTime?
+  inspectionPhotoUrls   String[]    @default([])
+  inspectionVideoUrls   String[]    @default([])
+  inspectionChecklist   Json?
+  inspectionNotes       String?
+  inspectionCompletedAt DateTime?
+  contractVersion       String      @default("1.0")
+  contractSignedAt      DateTime?
+  signaturePath         String?
+  tutorialProgress      Json?
+  tutorialCompletedAt   DateTime?
+  completedAt           DateTime?
+  createdAt             DateTime    @default(now())
+  updatedAt             DateTime    @updatedAt
+
+  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+}
+
+model RentalCheckout {
+  id                    String       @id @default(auto()) @map("_id") @db.ObjectId
+  bookingId             String       @unique @db.ObjectId
+  currentStep           CheckoutStep @default(welcome)
+  returnPhotoUrls       String[]     @default([])
+  returnVideoUrls       String[]     @default([])
+  returnChecklist       Json?
+  returnNotes           String?
+  fuelAtReturn          Int?
+  odometerAtReturn      Int?
+  inspectionCompletedAt DateTime?
+  aiResult              Json?
+  aiCompletedAt         DateTime?
+  feesSnapshot          Json?
+  extraFeesTotal        Float        @default(0)
+  feesAcceptedAt        DateTime?
+  invoiceNumber         String?
+  invoiceHtml           String?
+  invoiceIssuedAt       DateTime?
+  balancePaymentId      String?      @db.ObjectId
+  completedAt           DateTime?
+  createdAt             DateTime     @default(now())
+  updatedAt             DateTime     @updatedAt
+
+  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+}
+
+model Payment {
+  id               String        @id @default(auto()) @map("_id") @db.ObjectId
+  bookingId        String        @db.ObjectId
+  userId           String        @db.ObjectId
+  amount           Float
+  currency         String        @default("XOF")
+  status           PaymentStatus @default(en_attente)
+  method           PaymentMethod @default(carte)
+  methodDetail     String?
+  installmentCount Int?
+  paymentReference String?
+  stripeSessionId  String?
+  paidAt           DateTime?
+  createdAt        DateTime      @default(now())
+
+  booking Booking @relation(fields: [bookingId], references: [id])
+  user    User    @relation(fields: [userId], references: [id])
+
+  @@index([paymentReference])
+  @@index([bookingId])
+}
+
+enum CreditScoreBand {
+  faible
+  moyen
+  bon
+  excellent
+}
+
+model IdentityVerification {
+  id                String           @id @default(auto()) @map("_id") @db.ObjectId
+  userId            String           @db.ObjectId
+  documentType      DocumentType
+  status            IdentityStatus   @default(en_cours)
+  documentFrontPath String?
+  documentBackPath  String?
+  selfiePath        String?
+  ocrExtracted      Json?
+  ocrConfidence     Float?
+  licenseValid      Boolean?
+  documentValid     Boolean?
+  livenessScore     Float?
+  faceMatchScore    Float?
+  creditScore       Int?
+  creditScoreBand   CreditScoreBand?
+  addressLine       String?
+  addressCity       String?
+  addressPostalCode String?
+  addressCountry    String?
+  addressVerified   Boolean?
+  overallScore      Float?
+  checkResults      Json?
+  submittedAt       DateTime         @default(now())
+  verifiedAt        DateTime?
+  rejectionReason   String?
+  reviewedByAdmin   Boolean          @default(false)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([status])
+}
+
+model IdentityCheckLog {
+  id             String   @id @default(auto()) @map("_id") @db.ObjectId
+  verificationId String   @db.ObjectId
+  checkType      String
+  passed         Boolean
+  score          Float?
+  details        Json?
+  createdAt      DateTime @default(now())
+
+  @@index([verificationId])
+}
+
+model AuditLog {
+  id         String      @id @default(auto()) @map("_id") @db.ObjectId
+  userId     String?     @db.ObjectId
+  actorEmail String?
+  action     AuditAction
+  resource   String?
+  resourceId String?
+  ipAddress  String?
+  userAgent  String?
+  metadata   Json?
+  success    Boolean     @default(true)
+  createdAt  DateTime    @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([action])
+  @@index([createdAt])
+}
+
+model SecurityAlert {
+  id           String                @id @default(auto()) @map("_id") @db.ObjectId
+  userId       String?               @db.ObjectId
+  type         SecurityAlertType
+  severity     SecurityAlertSeverity @default(medium)
+  title        String
+  message      String
+  latitude     Float?
+  longitude    Float?
+  metadata     Json?
+  acknowledged Boolean               @default(false)
+  createdAt    DateTime              @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([type])
+  @@index([createdAt])
+}
+
+model UserConsent {
+  id              String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId          String   @unique @db.ObjectId
+  termsVersion    String   @default("1.0")
+  privacyVersion  String   @default("1.0")
+  marketing       Boolean  @default(false)
+  analytics       Boolean  @default(true)
+  ccpaDoNotSell   Boolean  @default(false)
+  gdprLawfulBasis String   @default("contract")
+  consentedAt     DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model DataSubjectRequest {
+  id          String            @id @default(auto()) @map("_id") @db.ObjectId
+  userId      String            @db.ObjectId
+  type        DataRequestType
+  status      DataRequestStatus @default(pending)
+  requestedAt DateTime          @default(now())
+  completedAt DateTime?
+  artifactRef String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([status])
+}
+
+model ParkingZone {
+  id        String          @id @default(auto()) @map("_id") @db.ObjectId
+  name      String
+  city      String
+  type      ParkingZoneType
+  centerLat Float
+  centerLng Float
+  radiusKm  Float
+  isActive  Boolean         @default(true)
+  createdAt DateTime        @default(now())
+
+  @@index([isActive])
+  @@index([city])
+  @@index([type])
+}
+
+model ChargingStation {
+  id             String   @id @default(auto()) @map("_id") @db.ObjectId
+  name           String
+  city           String
+  address        String?
+  latitude       Float
+  longitude      Float
+  powerKw        Float
+  connectorTypes String[]
+  availableSlots Int
+  totalSlots     Int
+  isActive       Boolean  @default(true)
+  createdAt      DateTime @default(now())
+
+  @@index([isActive])
+  @@index([city])
+}
+
+model GeofenceZone {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  name      String
+  centerLat Float
+  centerLng Float
+  radiusKm  Float
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  @@index([isActive])
+}
+
+model FraudAssessment {
+  id        String         @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String?        @db.ObjectId
+  riskScore Float
+  riskLevel FraudRiskLevel
+  signals   Json
+  blocked   Boolean        @default(false)
+  context   String?
+  createdAt DateTime       @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([createdAt])
+}
+
+model SearchHistory {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId      String?  @db.ObjectId
+  sessionKey  String?
+  city        String?
+  category    String?
+  startDate   String?
+  endDate     String?
+  queryText   String?
+  filters     Json?
+  resultCount Int      @default(0)
+  createdAt   DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([sessionKey, createdAt])
+}
+
+/// Configuration plateforme (document singleton id = "default")
+model PlatformConfig {
+  id                    String   @id @map("_id")
+  depositRatePercent    Float    @default(30)
+  vatRatePercent        Float    @default(18)
+  currency              String   @default("XOF")
+  fuelPackagePerHour    Float    @default(3000)
+  chauffeurPricePerHour Float    @default(25000)
+  chauffeurPricePerDay  Float    @default(180000)
+  fixedChargesMonthly   Float    @default(42600000)
+  amortizationMonthly   Float    @default(18900000)
+  appName               String   @default("GoRide")
+  logoUrl               String?
+  logoAccentText        String?  @default("Ride")
+  faviconUrl            String?
+  footerTagline         String   @default("Solution de location de véhicules pour particuliers et entreprises en Côte d'Ivoire. Flotte contrôlée, réservation en ligne, paiement sécurisé et support dédié 24h/24.")
+  footerAddress         String   @default("Abidjan — Cocody Riviera Triangle, Côte d'Ivoire")
+  footerPhone           String   @default("+225 07 00 00 00 00")
+  footerEmail           String   @default("contact@goride.app")
+  footerCopyrightSuffix String   @default("Tous droits réservés. Édité par GoRide SARL — Abidjan, Côte d'Ivoire.")
+  footerSocialInstagram String?
+  footerSocialFacebook  String?
+  footerSocialLinkedin  String?
+  footerSocialYoutube   String?
+  updatedAt             DateTime @updatedAt
+  updatedByEmail        String?
+
+  @@map("platform_configs")
+}
+
+/// Bannière marketing configurable sur la page d'accueil (emplacement unique par `placement`)
+model HomeBanner {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  placement String   @unique
+  title     String
+  subtitle  String?
+  imageUrl  String?
+  linkHref  String?
+  linkLabel String?
+  isActive  Boolean  @default(true)
+  updatedAt DateTime @updatedAt
+
+  @@map("home_banners")
+}
+
+model AvailabilityAlert {
+  id           String                  @id @default(auto()) @map("_id") @db.ObjectId
+  userId       String                  @db.ObjectId
+  city         String?
+  category     String?
+  startDate    String?
+  endDate      String?
+  maxPrice     Float?
+  minSeats     Int?
+  fuelType     String?
+  transmission String?
+  status       AvailabilityAlertStatus @default(active)
+  notifiedAt   DateTime?
+  createdAt    DateTime                @default(now())
+  updatedAt    DateTime                @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, status])
+}
+
+/// Demandes contact (formulaire entreprises / général)
+model ContactLead {
+  id             String            @id @default(auto()) @map("_id") @db.ObjectId
+  name           String
+  email          String
+  company        String?
+  fleetSize      String?
+  type           ContactLeadType   @default(enterprise)
+  status         ContactLeadStatus @default(new)
+  source         String            @default("web")
+  adminNotes     String?
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+  handledAt      DateTime?
+  handledByEmail String?
+
+  @@index([status, createdAt])
+  @@index([email])
+  @@map("contact_leads")
+}
+
+/// Fil de conversation support (chat widget / page aide)
+model SupportThread {
+  id        String              @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String?             @db.ObjectId
+  locale    String              @default("fr")
+  mode      String              @default("ai")
+  status    SupportThreadStatus @default(open)
+  createdAt DateTime            @default(now())
+  updatedAt DateTime            @updatedAt
+
+  user     User?            @relation(fields: [userId], references: [id], onDelete: SetNull)
+  messages SupportMessage[]
+
+  @@index([status, updatedAt])
+  @@index([userId])
+  @@map("support_threads")
+}
+
+model SupportMessage {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  threadId  String   @db.ObjectId
+  role      String
+  content   String
+  source    String?
+  createdAt DateTime @default(now())
+
+  thread SupportThread @relation(fields: [threadId], references: [id], onDelete: Cascade)
+
+  @@index([threadId, createdAt])
+  @@map("support_messages")
+}
+
+model ChauffeurProfile {
+  id              String                @id @default(auto()) @map("_id") @db.ObjectId
+  userId          String                @unique @db.ObjectId
+  onlineStatus    ChauffeurOnlineStatus @default(offline)
+  photoUrl        String?
+  attachmentUrls  String[]              @default([])
+  licenseNumber   String?
+  licenseExpiry   DateTime?
+  yearsExperience Int                   @default(0)
+  rating          Float                 @default(5)
+  totalMissions   Int                   @default(0)
+  totalEarnings   Float                 @default(0)
+  bio             String?
+  languages       String[]              @default([])
+  serviceZones    String[]              @default(["Dakar"])
+  vehiclePrefs    String[]              @default([])
+  verifiedAt      DateTime?
+  createdAt       DateTime              @default(now())
+  updatedAt       DateTime              @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("chauffeur_profiles")
+}
+
+model ChauffeurMission {
+  id               String                 @id @default(auto()) @map("_id") @db.ObjectId
+  chauffeurId      String                 @db.ObjectId
+  bookingId        String                 @unique @db.ObjectId
+  status           ChauffeurMissionStatus @default(assigned)
+  clientName       String?
+  pickupLabel      String?
+  destinationLabel String?
+  scheduledStart   DateTime
+  scheduledEnd     DateTime
+  earnings         Float                  @default(0)
+  notes            String?
+  startedAt        DateTime?
+  completedAt      DateTime?
+  createdAt        DateTime               @default(now())
+  updatedAt        DateTime               @updatedAt
+
+  chauffeur User    @relation("ChauffeurMissions", fields: [chauffeurId], references: [id], onDelete: Cascade)
+  booking   Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  @@index([chauffeurId, status])
+  @@index([chauffeurId, scheduledStart])
+  @@map("chauffeur_missions")
+}
+
+/**
+ * Compteurs rate-limit partagés entre instances (proxy / API).
+ */
+model RateLimitBucket {
+  key     String   @id @map("_id")
+  count   Int
+  resetAt DateTime
+
+  @@index([resetAt])
+  @@map("rate_limit_buckets")
+}

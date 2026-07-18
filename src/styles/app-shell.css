@@ -1,0 +1,297 @@
+/**
+ * Shell applicatif — mode clair par défaut (classe `goride-marketing-light` sur body).
+ */
+
+body.goride-marketing-light > header.sticky {
+  background-color: color-mix(in srgb, #ffffff 94%, transparent);
+  border-color: var(--goride-marketing-border);
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.04);
+}
+
+body.goride-marketing-light > header .app-brand-name {
+  color: var(--goride-marketing-text);
+}
+
+body.goride-marketing-light > header .app-brand-name--split span {
+  color: var(--goride-gold);
+}
+
+body.goride-marketing-light > header .bg-white,
+body.goride-marketing-light > header .bg-white\/90 {
+  background-color: #ffffff;
+}
+
+body.goride-marketing-light > header .text-emerald-800,
+body.goride-marketing-light > header .text-emerald-700 {
+  color: var(--goride-gold-dark);
+}
+
+body.goride-marketing-light > header .bg-emerald-600 {
+  background-color: var(--goride-gold);
+  color: var(--goride-on-gold);
+}
+
+body.goride-marketing-light main .bg-white {
+  background-color: #ffffff;
+}
+
+body.goride-marketing-light main .bg-white\/80,
+body.goride-marketing-light main .bg-white\/95 {
+  background-color: color-mix(in srgb, #ffffff 92%, transparent);
+}
+
+body.goride-marketing-light main .border-zinc-100,
+body.goride-marketing-light main .border-zinc-200 {
+  border-color: var(--goride-marketing-border);
+}
+
+body.goride-marketing-light main .ring-zinc-100 {
+  --tw-ring-color: var(--goride-marketing-border);
+}
+
+body.goride-marketing-light main .hover\:bg-zinc-50:hover,
+body.goride-marketing-light main .hover\:bg-zinc-100:hover {
+  background-color: var(--goride-marketing-bg-alt);
+}
+
+body.goride-marketing-light main .hover\:bg-white:hover {
+  background-color: #f8fafc;
+}
+
+body.goride-marketing-light main .hover\:border-emerald-200:hover,
+body.goride-marketing-light main .hover\:border-emerald-300:hover {
+  border-color: var(--goride-marketing-border-accent);
+}
+
+body.goride-marketing-light main .hover\:bg-emerald-50:hover,
+body.goride-marketing-light main .active\:bg-emerald-50:active {
+  background-color: var(--goride-gold-pale);
+}
+
+body.goride-marketing-light main .focus\:border-emerald-500:focus {
+  border-color: var(--goride-gold);
+}
+
+body.goride-marketing-light main .focus\:ring-emerald-100:focus {
+  --tw-ring-color: var(--goride-gold-pale);
+}
+
+body.goride-marketing-light main .bg-emerald-50,
+body.goride-marketing-light main .bg-emerald-50\/50 {
+  background-color: var(--goride-gold-pale);
+}
+
+body.goride-marketing-light main .bg-emerald-100 {
+  background-color: color-mix(in srgb, var(--goride-gold) 18%, #ffffff);
+}
+
+body.goride-marketing-light main .border-emerald-300,
+body.goride-marketing-light main .border-emerald-500,
+body.goride-marketing-light main .ring-emerald-200 {
+  border-color: var(--goride-marketing-border-accent);
+  --tw-ring-color: var(--goride-gold-pale);
+}
+
+/* Landing : cartes véhicules */
+.landing .bg-white,
+.landing .bg-white\/80,
+.landing .bg-white\/95 {
+  background-color: #fff;
+}
+
+.landing .border-zinc-200 {
+  border-color: var(--vehicle-card-border, rgba(245, 158, 11, 0.22));
+}
+
+/* Auth : carte Clerk */
+.auth-premium .bg-white {
+  background-color: var(--auth-card-bg, rgba(255, 255, 255, 0.97));
+}
+
+.auth-premium .border-zinc-200 {
+  border-color: rgba(21, 32, 51, 0.12);
+}
+
+/* ——— Avatar & menu utilisateur (header) ——— */
+.user-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  color: #fff;
+  font-family: var(--font-dm-sans, system-ui, sans-serif);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  flex-shrink: 0;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+.user-avatar--sm {
+  width: 2rem;
+  height: 2rem;
+  font-size: 0.65rem;
+}
+
+.user-avatar--md {
+  width: 2.25rem;
+  height: 2.25rem;
+  font-size: 0.72rem;
+}
+
+.user-avatar--lg {
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: 0.85rem;
+}
+
+.header-user-menu__trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.15rem;
+  border: 2px solid transparent;
+  border-radius: 9999px;
+  background: transparent;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    transform 0.15s;
+}
+
+.header-user-menu__trigger:hover {
+  border-color: rgba(21, 32, 51, 0.12);
+  box-shadow: 0 2px 8px rgba(21, 32, 51, 0.1);
+}
+
+.header-user-menu__trigger[aria-expanded="true"] {
+  border-color: var(--goride-gold, #d97706);
+  box-shadow: 0 0 0 3px rgba(var(--goride-gold-rgb, 217, 119, 6), 0.2);
+}
+
+.header-user-menu__dropdown {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.45rem);
+  z-index: 60;
+  min-width: 13.5rem;
+  padding: 0.35rem;
+  border-radius: 0.85rem;
+  border: 1px solid rgba(21, 32, 51, 0.1);
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  pointer-events: none;
+  transition:
+    opacity 0.18s,
+    transform 0.18s,
+    visibility 0.18s;
+}
+
+.header-user-menu__dropdown.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.header-user-menu__head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 0.6rem 0.65rem;
+  border-bottom: 1px solid rgba(21, 32, 51, 0.06);
+  margin-bottom: 0.2rem;
+}
+
+.header-user-menu__item {
+  display: block;
+  width: 100%;
+  padding: 0.55rem 0.65rem;
+  border: none;
+  border-radius: 0.55rem;
+  background: transparent;
+  color: #3f3f46;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.header-user-menu__item:hover {
+  background: #f4f4f5;
+}
+
+.header-user-menu__item--danger {
+  color: #b91c1c;
+}
+
+.header-user-menu__item--danger:hover {
+  background: #fef2f2;
+}
+
+.header-user-menu__item--admin {
+  color: #6d28d9;
+  font-weight: 600;
+}
+
+.header-user-menu__item--admin:hover {
+  background: #f5f3ff;
+}
+
+.header-user-menu__item--admin i {
+  margin-right: 0.35rem;
+  opacity: 0.9;
+}
+
+.header-user-panel--embedded {
+  padding: 0.5rem 0 0;
+}
+
+.header-user-panel--embedded .header-user-menu__item {
+  color: var(--text, #3f3f46);
+}
+
+.landing .landing-nav-user .header-user-menu__trigger {
+  border-color: rgba(21, 32, 51, 0.12);
+}
+
+.landing .landing-nav-user .header-user-menu__trigger:hover {
+  border-color: rgba(21, 32, 51, 0.2);
+  box-shadow: 0 2px 10px rgba(21, 32, 51, 0.12);
+}
+
+.landing .landing-nav-user {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+  .landing .landing-nav-user .header-user-menu__dropdown,
+  .header-user-menu__dropdown {
+    z-index: 120;
+    right: 0;
+    left: auto;
+    min-width: min(16rem, calc(100vw - 1.5rem));
+  }
+}
+
+.landing .landing-nav-avatar-skeleton {
+  display: inline-block;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #e2e8f0 0%, #f1f5f9 50%, #e2e8f0 100%);
+  background-size: 200% 100%;
+  animation: gr-shimmer 1.4s ease-in-out infinite;
+}
+
+.landing .landing-nav-mobile-user {
+  list-style: none;
+}
